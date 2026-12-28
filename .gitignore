@@ -1,0 +1,48 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+.dist/
+*.tsbuildinfo
+coverage/
+
+# Cloudflare & Firebase Local State / Secrets
+.wrangler/
+.firebase/
+firebase-debug.log*
+.dev.vars
+.env
+.env.*
+!.env.example
+!.dev.vars.example
+*firebase-adminsdk*.json
+firebase-service-account.json
+**/google-services.json
+**/GoogleService-Info.plist
+
+# Flutter / Dart / Android Build Artifacts
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/build/
+apps/mobile/android/.gradle/
+apps/mobile/android/.cxx/
+apps/mobile/android/local.properties
+**/GeneratedPluginRegistrant.java
+**/GeneratedPluginRegistrant.m
+**/GeneratedPluginRegistrant.swift
+*.apk
+*.aab
+.tmp-apk/
+*.jks
+*.keystore
+key.properties
+
+# OS / IDE / Logs
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+*.log

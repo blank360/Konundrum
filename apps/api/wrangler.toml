@@ -1,0 +1,23 @@
+name = "unipulse-edge-api"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[vars]
+ENVIRONMENT = "production"
+ALLOWED_ORIGINS = "https://konundrum-admin.pages.dev,http://localhost:5173"
+REPORT_AUTO_HIDE_THRESHOLD = "3"
+TURNSTILE_BYPASS_IN_DEV = "false"
+DEV_ADMIN_BYPASS = "false"
+FIREBASE_PROJECT_ID = "konundrum-e1fce"
+ADMIN_EMAILS = "aryanraj224232@gmail.com"
+
+[[r2_buckets]]
+binding = "SNAPSHOT_BUCKET"
+bucket_name = "unipulse-snapshots"
+
+[[kv_namespaces]]
+binding = "META_KV"
+id = "89aaa29567a2414598a5bd72a8e9d6b2"
+preview_id = "8fae4ea99d7f4165953bea1e057b626a"

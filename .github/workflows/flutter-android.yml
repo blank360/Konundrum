@@ -1,0 +1,68 @@
+name: Build Konundrum Android Debug APK
+
+on:
+  push:
+    paths:
+      - "apps/mobile/**"
+  workflow_dispatch:
+
+jobs:
+  build-android-debug:
+    name: Flutter Analyze, Test & Debug APK
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: apps/mobile
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Bootstrap Android Gradle wrapper & launcher assets if missing
+        run: |
+          if [ ! -f android/gradlew ]; then
+            flutter create . --platforms=android --org com.unipulse
+            rm -rf android/app/src/main/kotlin/com/unipulse/unipulse_mobile
+            rm -f test/widget_test.dart
+          fi
+          mkdir -p android/gradle/wrapper
+          cat << 'EOF' > android/gradle/wrapper/gradle-wrapper.properties
+          distributionBase=GRADLE_USER_HOME
+          distributionPath=wrapper/dists
+          zipStoreBase=GRADLE_USER_HOME
+          zipStorePath=wrapper/dists
+          distributionUrl=https\://services.gradle.org/distributions/gradle-9.5.0-all.zip
+          EOF
+
+      - name: Install Flutter dependencies
+        run: flutter pub get
+
+      - name: Run Flutter analyzer
+        run: flutter analyze
+
+      - name: Run Flutter tests
+        run: flutter test
+
+      - name: Build Debug APK (USB Reversed Local API)
+        run: flutter build apk --debug --dart-define=API_BASE_URL=http://127.0.0.1:8787
+
+      - name: Upload Debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: unipulse-debug-apk
+          path: apps/mobile/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
