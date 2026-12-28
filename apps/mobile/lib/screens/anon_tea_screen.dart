@@ -180,7 +180,7 @@ class _AnonTeaScreenState extends ConsumerState<AnonTeaScreen> {
                                 if (ctx.mounted) Navigator.of(ctx).pop();
                               } catch (e) {
                                 if (mounted) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
+                                  ScaffoldMessenger.of(this.context).showSnackBar(
                                     SnackBar(
                                       content: Text(e.toString().replaceFirst('Exception: ', '')),
                                     ),
